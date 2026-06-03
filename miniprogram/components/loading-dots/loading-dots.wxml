@@ -1,0 +1,4 @@
+<!-- Loading dots template (placeholder) -->
+<view class="loading-dots" wx:if="{{visible}}">
+  <text>● ● ●</text>
+</view>

@@ -1,0 +1,4 @@
+<!-- Chat bubble template (placeholder) -->
+<view class="bubble {{role}}">
+  <text>{{message.content}}</text>
+</view>

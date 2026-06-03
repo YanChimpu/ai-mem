@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "chat-bubble": "../../components/chat-bubble/chat-bubble",
+    "memory-card": "../../components/memory-card/memory-card",
+    "loading-dots": "../../components/loading-dots/loading-dots"
+  }
+}

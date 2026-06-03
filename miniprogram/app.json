@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/chat/chat",
+    "pages/memories/memories",
+    "pages/memory-detail/detail",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI Memo",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1aad19",
+    "list": [
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "Chat"
+      },
+      {
+        "pagePath": "pages/memories/memories",
+        "text": "Memories"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "Settings"
+      }
+    ]
+  }
+}

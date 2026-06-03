@@ -1,0 +1,13 @@
+{
+  "description": "AI Memo Mini Program",
+  "appid": "",
+  "projectname": "ai-memo",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0"
+}

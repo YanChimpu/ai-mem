@@ -1,0 +1,45 @@
+/**
+ * Chat page styles.
+ */
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.message-list {
+  flex: 1;
+  padding: 16px;
+}
+
+.input-bar {
+  display: flex;
+  padding: 12px;
+  background: var(--color-card);
+  border-top: 1px solid var(--color-border);
+}
+
+.input-field {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+.send-btn {
+  margin-left: 10px;
+  padding: 0 20px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+.loading-overlay {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}

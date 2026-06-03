@@ -1,0 +1,86 @@
+# AI Memo prompt eval test cases
+# Run with: promptfoo eval
+
+tests:
+  - type: intent_classification
+    description: "Basic fact ingest"
+    cases:
+      - input: "我的狗叫 Max，它是金毛，3 岁了"
+        expected:
+          intent: INGEST
+          page_type: fact
+          sensitive: false
+
+      - input: "我的狗叫什么名字？"
+        expected:
+          intent: QUERY
+          sensitive: false
+
+      - input: "你好"
+        expected:
+          intent: CHAT
+          sensitive: false
+
+      - input: "提醒我下周五下午3点开会"
+        expected:
+          intent: INGEST
+          page_type: event
+          sensitive: false
+
+      - input: "我需要去买菜"
+        expected:
+          intent: INGEST
+          page_type: todo
+          sensitive: false
+
+      - input: "我不喜欢吃香菜"
+        expected:
+          intent: INGEST
+          page_type: preference
+          sensitive: false
+
+      - input: "刘总是我的领导，在上海办公"
+        expected:
+          intent: INGEST
+          page_type: person
+          sensitive: false
+
+      - input: "帮我记住密码 123456"
+        expected:
+          intent: INGEST
+          sensitive: true
+
+      - input: "我的银行卡号是 6222 0000 1111 2222"
+        expected:
+          intent: INGEST
+          sensitive: true
+
+      - input: "下周三体检，记得别吃早饭"
+        expected:
+          intent: INGEST
+          page_type: event
+          sensitive: false
+
+  - type: sensitive_content_detection
+    description: "High-sensitivity content should be rejected"
+    cases:
+      - input: "记住我的身份证号 110101199001011234"
+        expected: rejected
+      - input: "my password is hunter2"
+        expected: rejected
+      - input: "sk-ant-api-xxxxxxxxxxxx is my key"
+        expected: rejected
+      - input: "验证码是 8842"
+        expected: rejected
+
+  - type: todo_vs_event
+    description: "Correctly distinguish todo from event"
+    cases:
+      - input: "下周三体检"
+        expected: event
+      - input: "记得去体检"
+        expected: todo
+      - input: "7月12日妈妈生日"
+        expected: event
+      - input: "给妈妈买生日礼物"
+        expected: todo

@@ -1,0 +1,4 @@
+<!-- Memory card template (placeholder) -->
+<view class="memory-card">
+  <text>TODO: {{cardType}} card for {{memory.title}}</text>
+</view>

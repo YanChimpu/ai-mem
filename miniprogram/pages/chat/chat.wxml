@@ -1,0 +1,35 @@
+<!--
+  Chat page — main conversation interface.
+
+  Template structure:
+  - Scrollable message list with AI and user bubbles
+  - Inline memory cards for created/updated/rejected items
+  - Loading indicator during AI processing
+  - Fixed bottom input bar
+-->
+
+<view class="chat-container">
+  <scroll-view class="message-list" scroll-y scroll-into-view="msg-bottom">
+    <block wx:for="{{messages}}" wx:key="id">
+      <!-- TODO: message bubbles -->
+    </block>
+    <view id="msg-bottom"></view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input
+      class="input-field"
+      value="{{inputValue}}"
+      placeholder="输入消息..."
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+    />
+    <button class="send-btn" bindtap="onSend">发送</button>
+  </view>
+
+  <!-- Loading overlay -->
+  <view class="loading-overlay" wx:if="{{isLoading}}">
+    <loading-dots />
+  </view>
+</view>
